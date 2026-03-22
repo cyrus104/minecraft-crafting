@@ -1,0 +1,6 @@
+services:
+  minecraft-crafting:
+    build: .
+    ports:
+      - "8420:80"
+    restart: unless-stopped

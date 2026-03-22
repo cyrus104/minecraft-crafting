@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>CraftGuide</title>
+  <!-- Crafting table pixel art -->
+  <rect width="128" height="128" fill="#8B5E3C"/>
+  <rect x="4" y="4" width="120" height="120" fill="#B8945A"/>
+  <rect x="8" y="8" width="112" height="112" fill="#6B4226"/>
+  <!-- 3x3 grid -->
+  <rect x="16" y="16" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="50" y="16" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="84" y="16" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="16" y="50" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="50" y="50" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="84" y="50" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="16" y="84" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="50" y="84" width="28" height="28" fill="#8B8B8B" rx="2"/>
+  <rect x="84" y="84" width="28" height="28" fill="#8B8B8B" rx="2"/>
+</svg>

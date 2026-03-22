@@ -1,0 +1,213 @@
+@import '@south-paw/typeface-minecraft';
+
+:root {
+  --mc-panel-bg: #c6c6c6;
+  --mc-slot-bg: #8b8b8b;
+  --mc-border-dark: #373737;
+  --mc-border-light: #fff;
+  --mc-border-shadow: #555;
+  --mc-border-highlight: #fefefe;
+  --mc-outline: #000;
+  --mc-text: #404040;
+  --mc-tooltip-bg: rgba(16, 0, 16, 0.94);
+  --mc-tooltip-border: #5000aa;
+  --mc-gold: #ffaa00;
+  --mc-aqua: #55ffff;
+  --mc-green: #55ff55;
+  --mc-red: #ff5555;
+  --mc-light-purple: #ff55ff;
+  --mc-yellow: #ffff55;
+  --mc-white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Minecraft', monospace;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  font-size: 16px;
+  color: var(--mc-text);
+  image-rendering: pixelated;
+}
+
+/* Clean dark background - easy on the eyes, high contrast for text */
+.mc-background {
+  background-color: #1a1a2e;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, #2a2a4a 0%, transparent 60%);
+  min-height: 100vh;
+}
+
+/* Minecraft panel - raised beveled look */
+.mc-panel {
+  background-color: var(--mc-panel-bg);
+  border: 4px solid;
+  border-color: var(--mc-border-shadow) var(--mc-border-highlight) var(--mc-border-highlight) var(--mc-border-shadow);
+  outline: 2px solid var(--mc-outline);
+  padding: 8px;
+}
+
+.mc-panel-title {
+  font-family: 'Minecraft', monospace;
+  font-size: 18px;
+  color: var(--mc-text);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+/* Inventory slot - sunken look, size controlled by component prop */
+.inventory-slot {
+  background-color: var(--mc-slot-bg);
+  border: 2px solid;
+  border-color: var(--mc-border-dark) var(--mc-border-light) var(--mc-border-light) var(--mc-border-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transition: none;
+}
+
+.inventory-slot:hover {
+  background-color: rgba(255, 255, 255, 0.4);
+  outline: 2px solid var(--mc-gold);
+}
+
+.inventory-slot img {
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* Tooltip - bigger for kids */
+.mc-tooltip {
+  background-color: var(--mc-tooltip-bg);
+  border: 2px solid;
+  border-color: var(--mc-tooltip-border) #280055 #280055 var(--mc-tooltip-border);
+  color: var(--mc-white);
+  padding: 6px 12px;
+  font-family: 'Minecraft', monospace;
+  font-size: 18px;
+  pointer-events: none;
+  white-space: nowrap;
+  position: absolute;
+  z-index: 100;
+}
+
+/* Minecraft button */
+.mc-button {
+  font-family: 'Minecraft', monospace;
+  font-size: 16px;
+  color: var(--mc-white);
+  background-color: var(--mc-slot-bg);
+  border: 3px solid;
+  border-color: var(--mc-border-highlight) var(--mc-border-shadow) var(--mc-border-shadow) var(--mc-border-highlight);
+  outline: 2px solid var(--mc-outline);
+  padding: 6px 16px;
+  cursor: pointer;
+  -webkit-font-smoothing: none;
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.mc-button:hover {
+  background-color: #a0a0a0;
+}
+
+.mc-button:active {
+  border-color: var(--mc-border-shadow) var(--mc-border-highlight) var(--mc-border-highlight) var(--mc-border-shadow);
+}
+
+.mc-button.active {
+  background-color: #6c6c6c;
+  border-color: var(--mc-border-shadow) var(--mc-border-highlight) var(--mc-border-highlight) var(--mc-border-shadow);
+  color: var(--mc-yellow);
+}
+
+/* Search input - Minecraft styled, big for kids */
+.mc-input {
+  font-family: 'Minecraft', monospace;
+  font-size: 20px;
+  color: var(--mc-white);
+  background-color: #000;
+  border: 3px solid;
+  border-color: var(--mc-border-dark) var(--mc-border-light) var(--mc-border-light) var(--mc-border-dark);
+  padding: 12px 16px;
+  outline: none;
+  width: 100%;
+  -webkit-font-smoothing: none;
+}
+
+.mc-input::placeholder {
+  color: #666;
+}
+
+.mc-input:focus {
+  border-color: var(--mc-gold) var(--mc-gold) var(--mc-gold) var(--mc-gold);
+}
+
+/* Focus styles for keyboard navigation */
+.mc-button:focus-visible {
+  outline: 3px solid var(--mc-gold);
+  outline-offset: 2px;
+}
+
+.inventory-slot:focus-visible {
+  outline: 3px solid var(--mc-gold);
+  outline-offset: 1px;
+}
+
+/* Utility */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--mc-gold);
+  outline-offset: 2px;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 600px) {
+  /* Phone: still big enough for kid fingers */
+  .mc-panel {
+    margin: 4px;
+    padding: 6px;
+  }
+  .mc-input {
+    font-size: 18px;
+    padding: 10px 12px;
+  }
+  .mc-button {
+    font-size: 16px;
+    padding: 6px 12px;
+    min-height: 48px;
+    min-width: 48px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+  /* Tablet: medium layout */
+  .mc-panel {
+    padding: 8px;
+  }
+}
+
+@media (min-width: 1025px) {
+  /* Desktop: wide layout */
+  .mc-panel {
+    padding: 10px;
+  }
+}
